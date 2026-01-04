@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cryptography RNG 1 Minute</title>
+<style>
+body{background:#000;color:#0f0;font-family:Arial;text-align:center}
+.box{margin-top:40px}
+.num{font-size:80px}
+</style>
+</head>
+<body>
+<h2>CRYPTO RNG 1 MIN</h2>
+<div class="box">
+<div id="period"></div>
+<div class="num" id="num">-</div>
+</div>
+<script>
+async function load(){
+ const r = await fetch("/current");
+ const d = await r.json();
+ document.getElementById("period").innerText = d.period;
+ document.getElementById("num").innerText = d.number;
+}
+load();
+setInterval(load,30000);
+</script>
+</body>
+</html>
